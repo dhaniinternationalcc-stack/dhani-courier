@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhani International Cargo and Courier - Global Logistics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #00529B; /* Logo Matched Blue */
+            --dark-black: #1A1A1A;    /* Logo Matched Black */
+            --light-bg: #F8FAFC;
+            --white: #FFFFFF;
+            --gray-text: #64748B;
+            --accent-orange: #FF6B6B;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-black);
+            line-height: 1.6;
+        }
+
+        /* --- Header Navigation --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container img {
+            height: 55px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--dark-black);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* --- Hero & Tracking Section --- */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0, 82, 155, 0.95), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070') no-repeat center center/cover;
+            color: var(--white);
+            padding: 80px 5% 100px 5%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .tracking-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 700px;
+            color: var(--dark-black);
+        }
+
+        /* Dual Tracking Tabs */
+        .tracking-tabs {
+            display: flex;
+            border-bottom: 2px solid #E2E8F0;
+            margin-bottom: 20px;
+        }
+
+        .track-tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--gray-text);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .track-tab-btn.active {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            padding: 18px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .track-btn {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 0 35px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.3s;
+        }
+
+        .track-btn:hover { background-color: #003F77; }
+
+        /* --- Dynamic Results Output --- */
+        .results-card {
+            display: none;
+            background: var(--white);
+            width: 100%;
+            max-width: 700px;
+            margin-top: 25px;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: left;
+            color: var(--dark-black);
+        }
+
+        /* --- Info Sections Common Styles --- */
+        section.info-layout {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--dark-black);
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-blue);
+            margin: 15px auto 40px auto;
+            border-radius: 2px;
+        }
+
+        /* --- Volumetric Calculator Styles --- */
+        .calc-bg { background-color: #FFFFFF; border-top: 1px solid #E2E8F0; }
+        .calculator-container {
+            background: var(--light-bg);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .calc-formula {
+            background: var(--dark-black);
+            color: #FFF;
+            text-align: center;
+            padding: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        .calc-formula span { color: #61DAFB; }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .result-box {
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .result-box h4 { font-size: 14px; text-transform: uppercase; opacity: 0.8; margin-bottom: 5px; }
+        .result-box .weight-value { font-size: 28px; font-weight: 800; }
+
+        /* --- International Courier Info --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--primary-blue);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover { transform: translateY(-5px); }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.3rem; }
+
+        /* --- Special Offers Section --- */
+        .offers-bg { background-color: #F1F5F9; }
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--dark-black), #2D3748);
+            color: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .offer-card.premium {
+            background: linear-gradient(135deg, var(--primary-blue), #002B52);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .offer-card h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .offer-card .price { font-size: 2.5rem; font-weight: 800; color: #61DAFB; margin: 15px 0; }
+        .offer-card .price span { font-size: 1rem; color: #A0AEC0; }
+
+        /* --- Free Pick-up Slot Booking Form --- */
+        .booking-container {
+            background: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: span 2; }
+        
+        .form-group label { font-size: 14px; font-weight: 600; color: #475569; }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .book-submit-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .book-submit-btn:hover { background: #003F77; }
+
+        /* --- Floating WhatsApp Button --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            padding: 15px 25px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #128C7E;
+        }
+
+        .whatsapp-icon { font-size: 20px; font-weight: bold; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark-black);
+            color: #94A3B8;
+            padding: 30px 5%;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+
+        /* Responsive Layout adjustments */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            .search-box { flex-direction: column; }
+            .calc-grid, .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .hero-section h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp Action -->
+    <a href="https://wa.me/918779665153?text=Hi%20Dhani%20International,%20I%27d%20like%20to%20inquire%20about%20your%20shipping%20services." 
+       class="whatsapp-float" target="_blank">
+       <span class="whatsapp-icon">💬</span> Chat on WhatsApp
+    </a>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo-container">
+            <img src="Dhani_LOGO_Final_page-0002-removebg-preview (2).png" alt="Dhani International Cargo and Courier Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#track">Track Hub</a></li>
+                <li><a href="#calculator">Dimensional Counter</a></li>
+                <li><a href="#about">Services</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#pickup">Book Pickup</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Hub & Tracking Dashboard -->
+    <section class="hero-section" id="track">
+        <h1>DHANI COURIER HUB</h1>
+        <p>Reliable commercial cargo transport, premium courier handling, and dynamic real-time tracking infrastructure across global and local channels.</p>
+
+        <div class="tracking-container">
+            <!-- Tracking Mode Selector Tabs -->
+            <div class="tracking-tabs">
+                <button id="tab-intl" class="track-tab-btn active" onclick="switchTrackMode('intl')">✈ International Cargo Tracking</button>
+                <button id="tab-dom" class="track-tab-btn" onclick="switchTrackMode('dom')">🚚 Domestic Courier Tracking</button>
+            </div>
+
+            <h3 style="text-align: left; margin-bottom: 5px;" id="inputLabel">Enter Air Waybill (AWB) / Consignment ID</h3>
+            <div class="search-box">
+                <input type="text" id="trackingInput" placeholder="e.g. DHN987654321INT">
+                <button class="track-btn" onclick="executeTracking()">Track Status</button>
+            </div>
+        </div>
+
+        <!-- Live Status Monitoring Panel Output -->
+        <div class="results-card" id="resultsCard">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 20px; border-bottom:1px dashed #CCC; padding-bottom:15px;">
+                <div><strong>Waybill ID:</strong> <span id="displayId"></span></div>
+                <div style="color: var(--primary-blue); font-weight:700;" id="displayScope">● SEARCHING LOGISTICS PIPELINE</div>
+            </div>
+            <p style="font-size:14px; margin-bottom:10px; color:var(--gray-text);" id="statusEvent"><strong>Latest Log:</strong> Initializing pipeline verification check.</p>
+        </div>
+    </section>
+
+    <!-- Volumetric Dimension Weight Counter Section -->
+    <section class="info-layout calc-bg" id="calculator">
+        <h2 class="section-title">Volumetric Weight Counter</h2>
+        <div class="calculator-container">
+            <div class="calc-formula">International Logistics Standard Formula: <span>Length (cm) × Width (cm) × Height (cm) ÷ 5000</span></div>
+            
+            <div class="calc-grid">
+                <div class="form-group">
+                    <label for="calcLength">Length (cm)</label>
+                    <input type="number" id="calcLength" placeholder="e.g. 50" oninput="calculateVolumetric()">
+                </div>
+                <div class="form-group">
+                    <label for="calcWidth">Width / Breadth (cm)</label>
+                    <input type="number" id="calcWidth" placeholder="e.g. 40" oninput="calculateVolumetric()">
+                </div>
+                <div class="form-group">
+                    <label for="calcHeight">Height (cm)</label>
+                    <input type="number" id="calcHeight" placeholder="e.g. 30" oninput="calculateVolumetric()">
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h4>Calculated Volumetric Weight Chargeable</h4>
+                <div class="weight-value"><span id="weightOutput">0.00</span> Kg</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Courier Logistics Info Section -->
+    <section class="info-layout" id="about">
+        <h2 class="section-title">Our Operational Scope</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Global Express Delivery</h3>
+                <p>Fast cross-border delivery network reaching over 220+ destinations worldwide. Ideal for critical corporate business dossiers and premium cross-border parcel freight.</p>
+            </div>
+            <div class="service-card">
+                <h3>Domestic Nationwide Express</h3>
+                <p>Swift, fully connected domestic surface and regional air networks delivering multi-market distribution packages to states and pin codes across the entire country.</p>
+            </div>
+            <div class="service-card">
+                <h3>Customs Clearance Integration</h3>
+                <p>Our experienced customs team navigates regulatory documentation requirements swiftly, moving cargo packages through international boundaries without standard delays.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="info-layout offers-bg" id="offers">
+        <h2 class="section-title">Exclusive Shipping Offers</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <span class="offer-badge">Seasonal</span>
+                <h3>Student Overseas Discount</h3>
+                <p>Moving abroad for university studies? Safely ship excess baggage, books, and essentials at heavily reduced rates.</p>
+                <div class="price">15% OFF<span>on total invoice</span></div>
+            </div>
+            <div class="offer-card premium">
+                <span class="offer-badge" style="background: #2ECC71;">Popular</span>
+                <h3>Corporate Business Partner</h3>
+                <p>Engineered for high-volume cross-border commercial vendors requiring steady, secure, and scheduled cargo movements.</p>
+                <div class="price">Bulk Pricing<span>Custom Contract Rates</span></div>
+            </div>
+            <div class="offer-card">
+                <span class="offer-badge">First Order</span>
+                <h3>Welcome Courier Pack</h3>
+                <p>Test out the speed of our global courier network. Enjoy an instant discount deduction on your very first overseas payload booking.</p>
+                <div class="price">固定 ₹500 OFF<span>flat package discount</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Pick up Time Slot Booking Form -->
+    <section class="info-layout" id="pickup">
+        <h2 class="section-title">Book A Free Pickup Slot</h2>
+        <div class="booking-container">
+            <form id="pickupForm" onsubmit="handleBooking(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Your Full Name / Company</label>
+                        <input type="text" id="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNum">Contact Number</label>
+                        <input type="tel" id="phoneNum" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupDate">Preferred Pickup Date</label>
+                        <input type="date" id="pickupDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupTime">Available Time Slot</label>
+                        <select id="pickupTime" required>
+                            <option value="">-- Choose a Slot --</option>
+                            <option value="morning">Morning (09:00 AM - 12:00 PM)</option>
+                            <option value="afternoon">Afternoon (12:00 PM - 04:00 PM)</option>
+                            <option value="evening">Evening (04:00 PM - 07:00 PM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transitScope">Shipment Domain</label>
+                        <select id="transitScope" required>
+                            <option value="domestic">Domestic Transit Service</option>
+                            <option value="international">International Overseas Transit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="destCountry">Destination City / Country</label>
+                        <input type="text" id="destCountry" required placeholder="e.g., Delhi, London, New York">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="pickupAddress">Full Pickup Address</label>
+                        <textarea id="pickupAddress" rows="3" required placeholder="Enter complete address, street details, state and postal pin code"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="book-submit-btn">Secure Free Pickup Slot</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dhani International Cargo and Courier. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Interactivity Scripting Logic -->
+    <script>
+        let trackingScope = 'intl'; // Default mode variable
+
+        function switchTrackMode(mode) {
+            trackingScope = mode;
+            const intlBtn = document.getElementById('tab-intl');
+            const domBtn = document.getElementById('tab-dom');
+            const inputField = document.getElementById('trackingInput');
+            const labelText = document.getElementById('inputLabel');
+
+            if (mode === 'intl') {
+                intlBtn.classList.add('active');
+                domBtn.classList.remove('active');
+                labelText.innerText = "Enter Air Waybill (AWB) / Cargo Consignment ID";
+                inputField.placeholder = "e.g. DHN987654321INT";
+            } else {
+                domBtn.classList.add('active');
+                intlBtn.classList.remove('active');
+                labelText.innerText = "Enter Domestic Docket Tracking Code / Parcel ID";
+                inputField.placeholder = "e.g. DOM443210985IN";
+            }
+            // Clear current outputs on shift
+            document.getElementById('resultsCard').style.display = 'none';
+        }
+
+        function executeTracking() {
+            const trackVal = document.getElementById('trackingInput').value.trim();
+            const resultBox = document.getElementById('resultsCard');
+            const displayId = document.getElementById('displayId');
+            const displayScope = document.getElementById('displayScope');
+            const statusEvent = document.getElementById('statusEvent');
+            
+            if(!trackVal) {
+                alert("Please drop in a tracking ID number first!");
+                return;
+            }
+            
+            displayId.innerText = trackVal.toUpperCase();
+            
+            if (trackingScope === 'intl') {
+                displayScope.innerText = "✈ INTERNATIONAL IN-TRANSIT";
+                statusEvent.innerHTML = "<strong>Latest Node Log:</strong> Consignment departure validated from international operations center hub.";
+            } else {
+                displayScope.innerText = "🚚 DOMESTIC DISPATCH ACTIVE";
+                statusEvent.innerHTML = "<strong>Latest Node Log:</strong> Out for delivery distribution through regional micro-sorting logistics facility.";
+            }
+            
+            resultBox.style.display = 'block';
+        }
+
+        function calculateVolumetric() {
+            const l = parseFloat(document.getElementById('calcLength').value) || 0;
+            const w = parseFloat(document.getElementById('calcWidth').value) || 0;
+            const h = parseFloat(document.getElementById('calcHeight').value) || 0;
+            
+            // Apply standard courier formula L x B x H / 5000
+            const result = (l * w * h) / 5000;
+            document.getElementById('weightOutput').innerText = result.toFixed(2);
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            alert("Success! Your Dhani operational pickup request has been captured in our dispatch ledger. Our pickup agent will coordinate timing within your chosen window.");
+            document.getElementById('pickupForm').reset();
+        }
+    </script>
+</body>
+</html>
